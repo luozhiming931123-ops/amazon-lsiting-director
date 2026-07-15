@@ -56,8 +56,8 @@ Each `asins[]` item contains ASIN identity, current Listing, product facts, Ads 
 
 ```json
 {
-  "asin": "B0FH7DJ82Z",
-  "sku": "AR01-WD-FBA",
+  "asin": "",
+  "sku": "",
   "policyStatus": "needs_revision",
   "riskLevel": "medium",
   "titleCandidates": [],
@@ -73,11 +73,11 @@ Each `asins[]` item contains ASIN identity, current Listing, product facts, Ads 
 
 ```json
 {
-  "asin": "B0FH7DJ82Z",
-  "sku": "AR01-WD-FBA",
-  "role": "new_link_secondary",
-  "priority": "high",
-  "targetAcos": 0.35,
+  "asin": "",
+  "sku": "",
+  "role": "",
+  "priority": "medium",
+  "targetAcos": null,
   "currentListing": {
     "title": "",
     "itemHighlights": [],
@@ -89,16 +89,12 @@ Each `asins[]` item contains ASIN identity, current Listing, product facts, Ads 
   },
   "productFacts": {
     "brand": "",
-    "productType": "hair dye",
-    "shade": "",
+    "productType": "",
     "variationRole": "",
-    "ammoniaFree": null,
-    "grayCoverage": null,
-    "semiPermanent": null,
-    "noBleach": null,
-    "rootTouchUp": null,
-    "damageRepair": null,
-    "ingredients": [],
+    "attributes": {},
+    "materialsOrFormula": [],
+    "usageClaims": [],
+    "compatibility": [],
     "claimEvidence": [],
     "missingFacts": []
   },
@@ -128,7 +124,7 @@ Each `asins[]` item contains ASIN identity, current Listing, product facts, Ads 
 
 - `highValueTerms`: consider for Title, Item Highlights, or Bullets after product fact gate.
 - `wasteTerms`: default to Avoid unless product facts and manual evidence contradict.
-- `intentSignals`: map to hair-color intent taxonomy and slot allocation.
+- `intentSignals`: map to the applicable product-category intent taxonomy and slot allocation.
 - `ltGaps`: treat as evidence of Listing intake gap, not as a direct instruction to rewrite Title.
 - `targetAcos`: use for priority and risk framing, not for Listing claim decisions.
 
@@ -170,21 +166,13 @@ Recommended priority:
 - `medium`: useful Listing intake opportunity with moderate evidence.
 - `low`: low spend share, limited potential, or insufficient Listing/product facts.
 
-For the current account:
-
-- B0DJ3W7CMQ: usually high priority but conservative Title changes.
-- B0FH7DJ82Z: usually high priority and open to ads-intent intake.
-- B0DW8RFFJW: usually low priority unless policy risk is severe.
-- B0DJ48B1YV: usually medium or low priority; conservative testing.
-
 ## Rejection Rules
 
 Reject or downgrade handoff terms when:
 
 - the term belongs to another product type;
-- the term conflicts with ASIN shade or variation;
+- the term conflicts with a product attribute or variation;
 - product facts do not support the claim;
 - the term is high spend but low conversion;
 - the term creates trademark or competitor risk;
 - the term should be an ad negative or avoid signal rather than Listing copy.
-

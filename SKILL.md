@@ -19,7 +19,7 @@ Recommend actions only. Never claim that Amazon Listing changes were executed.
 ## Input Priority
 
 1. Current Listing fields: Title, Item Highlights, Bullets, Description, Backend Search Terms, brand, product type, variation structure, marketplace.
-2. Product facts: shade, formula, ammonia-free status, gray coverage, permanence, no-bleach status, root touch-up fit, ingredients, usage claims, warnings.
+2. Product facts: attributes, materials or formula, variation relationship, compatibility, usage claims, ingredients or components, warnings, and supporting evidence.
 3. Amazon Ads Director handoff: keyword_assets, search_term_classified, intent_sidecar_report, action_ledger_export, LT layer summary.
 4. Search-term evidence pasted by the user.
 5. ASIN Center or ASIN knowledge DB exports.
@@ -35,7 +35,6 @@ Load these only when needed:
 - `references/item-highlights-policy.md`: read when planning Item Highlights or splitting old Title content into new fields.
 - `references/keyword-allocation-rules.md`: read when assigning terms to Title / Item Highlights / Bullets / Description / Backend / Avoid.
 - `references/ads-director-handoff-schema.md`: read when consuming Amazon Ads Director outputs or creating handoff packages.
-- `references/hair-color-intent-taxonomy.md`: read for dye and hair-color intent mapping.
 - `templates/listing_director_handoff.template.json`: use as the standard Ads Director to Listing Director handoff file shape.
 
 ## Mode Selection
@@ -121,7 +120,7 @@ Use for:
 - brand;
 - product type;
 - highest-durability core intent;
-- core color or shade family when ASIN-specific;
+- core variation or attribute when product-specific;
 - strongest verified purchase use case;
 - essential differentiator supported by product facts.
 
@@ -132,7 +131,7 @@ Avoid in Title:
 - unsupported claims;
 - backend-style synonym stuffing;
 - low-relevance ad traffic;
-- terms that only matter to a small segment unless the ASIN is dedicated to that segment.
+- terms that only matter to a small segment unless the product is dedicated to that segment.
 
 ### Item Highlights
 
@@ -188,37 +187,18 @@ Use for:
 - misleading category terms;
 - words likely to create compliance or customer expectation risk.
 
-## Hair Color Intent Taxonomy
+## Category Intent Mapping
 
-For the current account, recognize these hair-color intent groups:
-
-- `red`
-- `brown`
-- `blonde`
-- `black_dark`
-- `gray_coverage`
-- `ammonia_free`
-- `semi_permanent`
-- `no_bleach`
-- `root_touchup`
-- `natural_herbal_organic`
-- `long_lasting`
-- `easy_application`
-- `damage_repair`
-- `professional_salon`
-- `color_specific_shade`
-- `spanish_latino`
+Use the product category and available search-term evidence to define intent groups. Common groups may include product type, key attribute, compatibility, use case, material or formula, audience, variation, and market-language intent.
 
 Default mapping:
 
-- `gray_coverage`: Title or Item Highlights if confirmed.
-- `ammonia_free`: Title or Item Highlights if confirmed.
-- `semi_permanent`: Title or Item Highlights if product type supports it.
-- `no_bleach`: Item Highlights or Bullets unless it is a core differentiator.
-- `root_touchup`: Needs product fit confirmation before visible use.
-- `damage_repair`: Usually Bullets unless product positioning strongly supports it.
-- `spanish_latino`: Backend or market-specific Listing unless the Listing is dedicated to that audience.
-- `color_specific_shade`: Title or Item Highlights depending on variation structure.
+- verified core purchase intent: Title or Item Highlights;
+- verified product attribute: Title, Item Highlights, or Bullets according to importance;
+- compatibility or use-case detail: Item Highlights or Bullets;
+- variation-specific term: Title or Item Highlights when the variation structure supports it;
+- market-language term: Backend Search Terms or market-specific visible copy when appropriate;
+- unsupported or unclear intent: Needs Confirmation.
 
 ## Candidate Generation Rules
 
@@ -330,9 +310,9 @@ Expected input:
 
 ```json
 {
-  "asin": "B0DJ3W7CMQ",
-  "sku": "AR01-SP-FBA",
-  "targetAcos": 0.35,
+  "asin": "",
+  "sku": "",
+  "targetAcos": null,
   "highValueTerms": [],
   "wasteTerms": [],
   "intentSignals": [],
@@ -352,8 +332,8 @@ Expected output:
 
 ```json
 {
-  "asin": "B0DJ3W7CMQ",
-  "sku": "AR01-SP-FBA",
+  "asin": "",
+  "sku": "",
   "policyStatus": "needs_revision",
   "riskLevel": "medium",
   "titleCandidates": [],
@@ -364,24 +344,6 @@ Expected output:
   "requiresHumanConfirmation": true
 }
 ```
-
-## Known Account Context
-
-Use this as prioritization context, not as proof of product facts.
-
-| ASIN | SKU | Role | Listing stance |
-|---|---|---|---|
-| B0DJ3W7CMQ | AR01-SP-FBA | old link, main ASIN | stable, protect core intent |
-| B0FH7DJ82Z | AR01-WD-FBA | new link, secondary main ASIN | more open to ads-intent intake |
-| B0DW8RFFJW | AR-Hair Mask-FBA | hair mask, lower potential | compliant, lower priority |
-| B0DJ48B1YV | AR02-SP-FBA | second SKU | conservative testing |
-
-Known target ACOS context:
-
-- B0DJ3W7CMQ: 35%
-- B0FH7DJ82Z: 35%
-- B0DJ48B1YV: 35%
-- B0DW8RFFJW: 45%
 
 ## Risk Gates
 

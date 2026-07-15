@@ -41,7 +41,7 @@ Avoid:
 Title should carry the durable core identity:
 
 ```text
-brand + product type + core color/shade or use case + strongest confirmed differentiator
+brand + product type + core variation or use case + strongest confirmed differentiator
 ```
 
 Item Highlights should carry the next layer:
@@ -49,4 +49,3 @@ Item Highlights should carry the next layer:
 ```text
 confirmed use cases + formula facts + comparison attributes + high-intent secondary terms
 ```
-

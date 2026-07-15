@@ -18,7 +18,7 @@ Use for:
 
 - brand;
 - product type;
-- ASIN-specific shade or color family;
+- product-specific variation or attribute;
 - highest-durability purchase intent;
 - strongest confirmed differentiator.
 
@@ -98,4 +98,3 @@ Use these columns for `keyword_allocation_map.csv`:
 ```csv
 keyword,intent_group,evidence_source,primary_slot,secondary_slot,product_fact_status,risk,rationale,human_confirmation
 ```
-

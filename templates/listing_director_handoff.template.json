@@ -36,15 +36,11 @@
       "productFacts": {
         "brand": "",
         "productType": "",
-        "shade": "",
         "variationRole": "",
-        "ammoniaFree": null,
-        "grayCoverage": null,
-        "semiPermanent": null,
-        "noBleach": null,
-        "rootTouchUp": null,
-        "damageRepair": null,
-        "ingredients": [],
+        "attributes": {},
+        "materialsOrFormula": [],
+        "usageClaims": [],
+        "compatibility": [],
         "claimEvidence": [],
         "missingFacts": []
       },
@@ -129,4 +125,3 @@
     }
   ]
 }
-
