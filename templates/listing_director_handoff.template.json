@@ -1,0 +1,132 @@
+{
+  "schemaVersion": "listing_director_handoff.v1",
+  "generatedBy": "amazon-ads-director",
+  "generatedAt": "YYYY-MM-DDTHH:mm:ssZ",
+  "sourceRun": {
+    "runId": "",
+    "outputDir": "",
+    "dateRange": {
+      "start": "",
+      "end": ""
+    },
+    "marketplace": "US",
+    "currency": "USD"
+  },
+  "accountContext": {
+    "brand": "",
+    "accountName": "",
+    "notes": []
+  },
+  "asins": [
+    {
+      "asin": "",
+      "sku": "",
+      "role": "",
+      "priority": "medium",
+      "targetAcos": null,
+      "currentListing": {
+        "title": "",
+        "itemHighlights": [],
+        "bullets": [],
+        "description": "",
+        "backendSearchTerms": "",
+        "source": "",
+        "capturedAt": ""
+      },
+      "productFacts": {
+        "brand": "",
+        "productType": "",
+        "shade": "",
+        "variationRole": "",
+        "ammoniaFree": null,
+        "grayCoverage": null,
+        "semiPermanent": null,
+        "noBleach": null,
+        "rootTouchUp": null,
+        "damageRepair": null,
+        "ingredients": [],
+        "claimEvidence": [],
+        "missingFacts": []
+      },
+      "adsDirectorSignals": {
+        "highValueTerms": [
+          {
+            "term": "",
+            "normalizedTerm": "",
+            "intentGroup": "",
+            "ltLayer": "",
+            "matchType": "",
+            "campaign": "",
+            "adGroup": "",
+            "targeting": "",
+            "metrics": {
+              "impressions": null,
+              "clicks": null,
+              "spend": null,
+              "sales": null,
+              "orders": null,
+              "cvr": null,
+              "acos": null,
+              "roas": null
+            },
+            "evidence": "",
+            "confidence": "medium",
+            "recommendedListingUse": "consider",
+            "requiresHumanConfirmation": true
+          }
+        ],
+        "wasteTerms": [
+          {
+            "term": "",
+            "normalizedTerm": "",
+            "reason": "",
+            "ltLayer": "",
+            "metrics": {
+              "impressions": null,
+              "clicks": null,
+              "spend": null,
+              "sales": null,
+              "orders": null,
+              "cvr": null,
+              "acos": null
+            },
+            "recommendedListingUse": "avoid",
+            "requiresHumanConfirmation": true
+          }
+        ],
+        "intentSignals": [
+          {
+            "intentGroup": "",
+            "source": "intent_sidecar_report",
+            "strength": "medium",
+            "terms": [],
+            "listingImplication": "",
+            "requiresProductFactConfirmation": true
+          }
+        ],
+        "ltGaps": [
+          {
+            "ltLayer": "",
+            "gapType": "",
+            "evidence": "",
+            "listingImplication": ""
+          }
+        ],
+        "listingWeakSignals": [],
+        "vetoCandidates": [],
+        "creativeTestOpportunities": [],
+        "notes": []
+      },
+      "missingContext": [],
+      "handoffRecommendation": {
+        "reviewMode": "full_listing_review",
+        "listingDirectorPriority": "medium",
+        "whyNow": "",
+        "doNotUseTerms": [],
+        "claimsNeedingConfirmation": [],
+        "humanConfirmationRequired": true
+      }
+    }
+  ]
+}
+
